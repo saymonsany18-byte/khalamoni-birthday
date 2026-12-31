@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ জন্মদিন প্রিয় খালামণি Mukta!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #1a0b2e 0%, #3a1053 50%, #ff4e8d 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .container {
+            position: relative; z-index: 10; width: 92%; max-width: 760px; padding: 28px 20px;
+            background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(12px);
+            border-radius: 25px; border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); margin: 20px 0;
+        }
+        h1 { font-size: 2.2rem; margin-bottom: 8px; text-shadow: 0 2px 10px rgba(255, 78, 141, 0.8); }
+        .english-title { font-family: 'Pacifico', cursive; font-size: 1.9rem; color: #ffe066; margin-bottom: 14px; }
+        .timer { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 24px; }
+        .time-box { background: rgba(0, 0, 0, 0.35); padding: 14px 16px; border-radius: 15px; min-width: 78px; }
+        .time-box span { display: block; font-size: 2rem; font-weight: 700; color: #ffe066; }
+
+        #surprise-section { display: none; animation: fadeIn 1.2s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        /* এডিটেড স্লাইডশো ফ্রেম */
+        .slideshow-container {
+            position: relative; width: 100%; max-width: 430px; height: 390px;
+            margin: 18px auto; border-radius: 22px; overflow: hidden;
+            border: 4px solid rgba(255, 224, 102, 0.75);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+            background: rgba(0, 0, 0, 0.25);
+        }
+        .slide-wrap { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease-in-out; }
+        .slide-wrap.active { opacity: 1; }
+        .slide-wrap img {
+            width: 100%; height: 100%; object-fit: cover; object-position: top;
+            filter: brightness(1.04) contrast(1.05) saturate(1.12);
+        }
+
+        /* শেষের ফানি স্লাইডের এফেক্ট */
+        .slide-wrap.funny-slide img {
+            filter: contrast(1.22) saturate(1.45) drop-shadow(0 0 10px #ffe066);
+            animation: funnyWiggle 1.8s ease-in-out infinite alternate;
+        }
+        @keyframes funnyWiggle {
+            0% { transform: scale(1.03) rotate(-2.5deg); }
+            100% { transform: scale(1.08) rotate(2.5deg); }
+        }
+        .funny-badge {
+            position: absolute; top: 14px; right: 14px;
+            background: #ffe066; color: #2b0938; font-weight: 700;
+            padding: 5px 12px; border-radius: 999px; font-size: 0.9rem;
+            transform: rotate(8deg); box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+
+        .caption {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 12px 14px; font-size: 1rem; font-weight: 600;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        }
+
+        .message-box {
+            background: rgba(0, 0, 0, 0.25); padding: 20px; border-radius: 18px;
+            margin: 18px 0; line-height: 1.8; font-size: 1.12rem;
+            border-left: 4px solid #ffe066; border-right: 4px solid #ffe066;
+        }
+        .btn {
+            background: linear-gradient(45deg, #ff4e8d, #ff9a00); color: #fff; border: none;
+            padding: 12px 24px; font-size: 1.08rem; font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 600; border-radius: 50px; cursor: pointer; margin: 6px;
+        }
+        .btn-secondary { background: rgba(255, 255, 255, 0.2); font-size: 0.92rem; padding: 8px 16px; }
+        .floating-item {
+            position: fixed; bottom: -60px; pointer-events: none; z-index: 5;
+            animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworks"></canvas>
+    <audio id="birthdaySong" loop><source src="song.mp3" type="audio/mpeg"></audio>
+
+    <div class="container">
+        <div id="countdown-section">
+            <h1>🎂 প্রিয় খালামণির জন্মদিনের অপেক্ষা 🎂</h1>
+            <p>রাত ১২টা বাজলেই শুরু হবে আসল সারপ্রাইজ! ✨</p>
+            <div class="timer">
+                <div class="time-box"><span id="days">00</span><small>দিন</small></div>
+                <div class="time-box"><span id="hours">00</span><small>ঘণ্টা</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>মিনিট</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>সেকেন্ড</small></div>
+            </div>
+            <button class="btn" onclick="toggleMusic()" id="musicBtnCountdown">🎵 গান বাজাও</button><br>
+            <button class="btn btn-secondary" onclick="showSurprise()">🎁 সারপ্রাইজ প্রিভিউ দেখো</button>
+        </div>
+
+        <div id="surprise-section">
+            <h1>শুভ জন্মদিন প্রিয় খালামণি! ❤️🎂</h1>
+            <div class="english-title">Happy Birthday, Mukta! 🌹</div>
+
+            <div class="slideshow-container">
+                <div class="slide-wrap active"><img src="mukta1.jpg" alt="Mukta 1"><div class="caption">মিষ্টি হাসির মুহূর্ত ✨</div></div>
+                <div class="slide-wrap"><img src="mukta2.jpg" alt="Mukta 2"><div class="caption">যশোর বিমানবন্দরের স্মৃতি ✈️</div></div>
+                <div class="slide-wrap"><img src="mukta3.jpg" alt="Mukta 3"><div class="caption">সেলফিতে প্রিয় খালামণি 🌸</div></div>
+                <div class="slide-wrap"><img src="mukta4.jpg" alt="Mukta 4"><div class="caption">মমতাভরা আঁচল ❤️</div></div>
+                <div class="slide-wrap"><img src="mukta5.jpg" alt="Mukta 5"><div class="caption">সুন্দর বিকেলের আলো ☀️</div></div>
+                <div class="slide-wrap"><img src="mukta6.jpg" alt="Mukta 6"><div class="caption">স্নেহের পরশ 💐</div></div>
+                <div class="slide-wrap"><img src="mukta7.jpg" alt="Mukta 7"><div class="caption">পারিবারিক আনন্দ 🌺</div></div>
+                <div class="slide-wrap"><img src="mukta8.jpg" alt="Mukta 8"><div class="caption">হাত ধরে পাশে থাকা 🤍</div></div>
+                <div class="slide-wrap"><img src="mukta9.jpg" alt="Mukta 9"><div class="caption">চিরসবুজ হাসি 🌹</div></div>
+                <div class="slide-wrap funny-slide">
+                    <span class="funny-badge">বোনাস সারপ্রাইজ 😂</span>
+                    <img src="mukta10.jpg" alt="Funny Bonus">
+                    <div class="caption">খালামণির বার্থডেতে আমার ফানি এন্ট্রি! 😎🕶️</div>
+                </div>
+            </div>
+
+            <div class="message-box">
+                শুভ জন্মদিন প্রিয় খালামণি! ❤️🎂<br><br>
+                তোমার জীবনের প্রতিটি দিন সুখ, শান্তি, ভালোবাসা আর আনন্দে ভরে উঠুক। সবসময় সুস্থ থেকো, হাসিখুশি থেকো। তোমার জন্য রইল অনেক ভালোবাসা ও দোয়া।<br><br>
+                <strong>Happy Birthday, Mukta! 🌹</strong>
+            </div>
+            <button class="btn" onclick="toggleMusic()" id="musicBtnSurprise">🎵 “আজ জন্মদিন তোমার” গান বাজাও</button>
+        </div>
+    </div>
+
+    <script>
+        const targetDate = new Date("2027-01-01T00:00:00+06:00").getTime();
+        let isSurpriseActive = false, isPlaying = false;
+        const song = document.getElementById("birthdaySong");
+
+        function updateCountdown() {
+            if (isSurpriseActive) return;
+            const distance = targetDate - Date.now();
+            if (distance <= 0) return showSurprise();
+            days.innerText = String(Math.floor(distance / 86400000)).padStart(2, '0');
+            hours.innerText = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
+            minutes.innerText = String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
+            seconds.innerText = String(Math.floor((distance % 60000) / 1000)).padStart(2, '0');
+        }
+        const countdownTimer = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function showSurprise() {
+            if (isSurpriseActive) return;
+            isSurpriseActive = true;
+            clearInterval(countdownTimer);
+            document.getElementById("countdown-section").style.display = "none";
+            document.getElementById("surprise-section").style.display = "block";
+            startSlideshow(); startFloatingItems(); startFireworks();
+        }
+
+        function toggleMusic() {
+            const labels = isPlaying ? ["🎵 গান বাজাও", "🎵 “আজ জন্মদিন তোমার” গান বাজাও"] : ["⏸️ গান থামাও", "⏸️ গান থামাও"];
+            if (isPlaying) { song.pause(); isPlaying = false; }
+            else { song.play().catch(() => alert("ফোল্ডারে 'song.mp3' রাখো।")); isPlaying = true; }
+            musicBtnCountdown.innerText = labels[0];
+            musicBtnSurprise.innerText = labels[1];
+        }
+
+        function startSlideshow() {
+            const slides = document.querySelectorAll(".slide-wrap");
+            let idx = 0;
+            setInterval(() => {
+                slides[idx].classList.remove("active");
+                idx = (idx + 1) % slides.length;
+                slides[idx].classList.add("active");
+            }, 3500);
+        }
+
+        function startFloatingItems() {
+            const items = ["🎈", "🌸", "🌹", "🌺", "🎉", "❤️", "✨", "💐"];
+            setInterval(() => {
+                const el = document.createElement("div");
+                el.className = "floating-item";
+                el.innerText = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 95 + "vw";
+                el.style.animationDuration = (Math.random() * 4 + 5) + "s";
+                el.style.fontSize = (Math.random() * 1.2 + 1.5) + "rem";
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 9000);
+            }, 500);
+        }
+
+        function startFireworks() {
+            const canvas = document.getElementById("fireworks");
+            const ctx = canvas.getContext("2d");
+            const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+            resize(); addEventListener("resize", resize);
+            const particles = [], colors = ["#ff4e8d", "#ffe066", "#00f5d4", "#ff9a00", "#fff", "#c77dff"];
+            const burst = () => {
+                const x = Math.random() * canvas.width, y = Math.random() * canvas.height * 0.55;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                for (let i = 0; i < 35; i++) {
+                    const a = (Math.PI * 2 * i) / 35, s = Math.random() * 4 + 1.5;
+                    particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, alpha: 1, color, r: Math.random() * 2.5 + 1 });
+                }
+            };
+            setInterval(burst, 1100); burst();
+            (function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.04; p.alpha -= 0.015;
+                    if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+                    ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.globalAlpha = 1; requestAnimationFrame(loop);
+            })();
+        }
+    </script>
+</body>
+</html>
