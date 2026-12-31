@@ -119,7 +119,7 @@
                 <div class="time-box"><span id="seconds">00</span><small>সেকেন্ড</small></div>
             </div>
             <button class="btn" onclick="toggleMusic()" id="musicBtnCountdown">🎵 গান বাজাও</button><br>
-            <button class="btn btn-secondary" onclick="showSurprise()">🎁 সারপ্রাইজ প্রিভিউ দেখো</button>
+           <button class="btn" id="openSurpriseBtn" style="display:none;" onclick="showSurprise()">🎁 Open Surprise</button>
         </div>
 
         <div id="surprise-section">
@@ -160,7 +160,12 @@
         function updateCountdown() {
             if (isSurpriseActive) return;
             const distance = targetDate - Date.now();
-            if (distance <= 0) return showSurprise();
+           if (distance <= 0) {
+    document.getElementById("countdown-section").style.display = "block";
+    document.getElementById("openSurpriseBtn").style.display = "inline-block";
+    document.querySelector(".timer").style.display = "none";
+    return;
+}
             days.innerText = String(Math.floor(distance / 86400000)).padStart(2, '0');
             hours.innerText = String(Math.floor((distance % 86400000) / 3600000)).padStart(2, '0');
             minutes.innerText = String(Math.floor((distance % 3600000) / 60000)).padStart(2, '0');
